@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Segitiga Exposure: Misi Jepret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e3dc;--panel:#f4f2ed;--ink:#22252a;--mute:#5d6168;--line:#cfcbc2;--ap:#2d5bd6;--sh:#c27d00;--iso:#238a5e;--bad:#c4432f;--ok:#238a5e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1f23;--panel:#272a30;--ink:#ecebe6;--mute:#a4a8b0;--line:#3a3e46;--ap:#7b9cff;--sh:#f0b53c;--iso:#52c996;--bad:#ff8671;--ok:#52c996}}
+:root[data-theme="dark"]{--bg:#1d1f23;--panel:#272a30;--ink:#ecebe6;--mute:#a4a8b0;--line:#3a3e46;--ap:#7b9cff;--sh:#f0b53c;--iso:#52c996;--bad:#ff8671;--ok:#52c996}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{margin:4px 0 14px;color:var(--mute);max-width:60ch}
+#prog{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.dot{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--mute);background:var(--panel)}
+.dot.now{border-color:var(--ink);color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.cam{background:#17181b;border-radius:18px;padding:12px;color:#eee}
+.frame{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:#000}
+#photo{width:100%;height:100%}
+#photo svg{display:block;width:100%;height:100%}
+#ov{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.lcd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 4px 4px;font-weight:600;font-size:18px}
+.lcd span:nth-child(1){color:#8fb0ff}.lcd span:nth-child(2){color:#f4bd45}.lcd span:nth-child(3){color:#6fd6a6}
+.meter{position:relative;height:10px;margin:10px 4px 6px;background:linear-gradient(90deg,#c4432f,#555 35%,#555 65%,#c4432f);border-radius:6px}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;background:#fff;border-radius:2px;transition:left .15s}
+.meter b{position:absolute;left:50%;top:-2px;width:2px;height:14px;background:#ccc}
+.mlab{display:flex;justify-content:space-between;font-size:12px;color:#aaa;padding:0 4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:22px;margin:0 0 4px}
+.card p{margin:0 0 10px;color:var(--mute)}
+ul.ck{list-style:none;margin:0 0 12px;padding:0;font-size:15px}
+ul.ck li{padding:2px 0}ul.ck .y{color:var(--ok);font-weight:600}ul.ck .n{color:var(--mute)}
+.ctl{margin:12px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{display:block;color:var(--mute);min-height:1.3em}
+.ctl input{width:100%;height:28px;margin:2px 0}
+#ra{accent-color:var(--ap)}#rk{accent-color:var(--sh)}#rj{accent-color:var(--iso)}
+.la{color:var(--ap)}.lk{color:var(--sh)}.lj{color:var(--iso)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ap);outline-offset:2px}
+#shoot{width:100%;font-size:18px}
+#res{margin-top:12px}
+.msg{border-left:5px solid var(--line);padding:6px 12px;margin:8px 0}
+.msg.ok{border-color:var(--ok)}.msg.no{border-color:var(--bad)}
+.tip{font-size:13px;color:var(--mute);margin-top:12px}
+[hidden]{display:none!important}
+#start,#quiz,#end{max-width:640px;margin:0 auto 16px}
+#nm{font:inherit;width:100%;max-width:320px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);display:block;margin:6px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.opt.right{border-color:var(--ok)}.opt.wrong{border-color:var(--bad)}
+.opt:disabled{cursor:default}
+ol{padding-left:24px}
+#tp{max-width:980px;margin:0 auto 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+textarea{font:inherit;width:100%;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Segitiga Exposure</h1>
+<p class="sub">Atur bukaan, kecepatan rana, dan ISO. Setiap misi punya cahaya dan permintaan klien berbeda.</p>
+<section id="start" class="card"><h2>Siap jadi fotografer?</h2><p>10 misi jepret dan <span id="nq">6</span> soal kuis. Skor maksimal <span id="mx">1350</span>.</p><label for="nm">Nama pemain</label><input id="nm" maxlength="24" autocomplete="off" placeholder="Tulis namamu"><div class="row"><button id="b2">Mulai kompetisi kelas</button><button id="b3" class="alt">Lihat papan skor</button><button id="b4" hidden>Panel guru</button></div><p id="er" class="tip"></p><div id="lb0"></div></section>
+<div id="prog" hidden></div>
+<div class="grid" id="game" hidden>
+ <div class="cam">
+  <div class="frame"><div id="photo"></div><div id="ov"></div></div>
+  <div class="lcd"><span id="va"></span><span id="vk"></span><span id="vj"></span></div>
+  <div class="meter"><b></b><i id="needle"></i></div>
+  <div class="mlab"><span>gelap 3</span><span>pas</span><span>terang 3</span></div>
+ </div>
+ <div class="card">
+  <h2 id="mt"></h2><p id="mg"></p>
+  <ul class="ck" id="ck"></ul>
+  <div class="ctl"><label for="ra"><span class="la">Bukaan (aperture)</span><span id="la"></span></label><input id="ra" type="range" min="0" max="8" value="3"><small id="sa"></small></div>
+  <div class="ctl"><label for="rk"><span class="lk">Kecepatan rana (shutter)</span><span id="lk"></span></label><input id="rk" type="range" min="0" max="10" value="6"><small id="sk"></small></div>
+  <div class="ctl"><label for="rj"><span class="lj">ISO</span><span id="lj"></span></label><input id="rj" type="range" min="0" max="6" value="0"><small id="sj"></small></div>
+  <button id="shoot">Jepret!</button>
+  <div id="res" aria-live="polite"></div>
+  <p class="tip">Satu langkah pada salah satu pengaturan = cahaya dua kali lipat atau setengahnya. Ubah satu, lalu seimbangkan dengan yang lain.</p>
+ </div>
+</div>
+<section id="quiz" class="card" hidden></section>
+<section id="end" class="card" hidden></section>
+<section id="tp" class="card" hidden></section>
+</main>
+<script>
+var AP=[1.4,2,2.8,4,5.6,8,11,16,22],TV=['1 dtk','1/2','1/4','1/8','1/15','1/30','1/60','1/125','1/250','1/500','1/1000'],ISO=[100,200,400,800,1600,3200,6400];
+var L=[
+{n:'Sawah siang bolong',ev:15,sky:['#6fb9ee','#dff3ff'],hill:['#5f9a4a','#3f7a3a'],subj:'person',v:0,
+ g:'Cahaya terang sekali. Dapatkan foto dengan exposure yang pas.',c:[],
+ lesson:'Cahaya melimpah, jadi kamu perlu “membuang” cahaya: bukaan sempit, rana cepat, atau ISO rendah.'},
+{n:'Potret di bawah pohon',ev:12,sky:['#9fc9d8','#e9f3ee'],hill:['#4c7d4a','#2f5f3a'],subj:'person',v:0,
+ g:'Klien ingin wajah tajam dan latar belakang kabur.',c:[['Bukaan f/2.8 atau lebih lebar',function(i){return i<=3}]],
+ lesson:'Bukaan lebar membuat latar blur (depth of field tipis), tapi memasukkan banyak cahaya. Imbangi dengan rana cepat.'},
+{n:'Pelari sprint',ev:14,sky:['#78b8ea','#d6ecfa'],hill:['#6a9b52','#43793c'],subj:'runner',v:1200,
+ g:'Bekukan gerakan pelari tanpa noise berlebihan.',c:[['Rana 1/500 atau lebih cepat',function(i,k){return k>=9}],['ISO maksimal 800',function(i,k,j){return j<=3}]],
+ lesson:'Rana cepat membekukan gerak. Cahaya yang hilang diganti dengan bukaan yang lebih lebar.'},
+{n:'Air terjun sutra',ev:10,sky:['#a9c6c0','#e0ece6'],hill:['#3c6d52','#2a4f40'],subj:'water',v:300,
+ g:'Buat air terlihat halus seperti sutra.',c:[['Rana 1/4 detik atau lebih lambat',function(i,k){return k<=2}],['ISO maksimal 200',function(i,k,j){return j<=1}]],
+ lesson:'Rana lambat melembutkan gerak air. Agar tidak terlalu terang, sempitkan bukaan dan pakai ISO rendah.'},
+{n:'Lanskap bukit',ev:13,sky:['#8cc3ee','#f3e7cd'],hill:['#7a9a58','#4d7541'],subj:'tree',v:0,
+ g:'Semua bagian foto harus tajam dari depan sampai belakang.',c:[['Bukaan f/8 atau lebih sempit',function(i){return i>=6}],['ISO maksimal 200',function(i,k,j){return j<=1}]],
+ lesson:'Bukaan sempit memperdalam ruang tajam. ISO rendah menjaga gambar bersih.'},
+{n:'Konser malam',ev:5,sky:['#0b1030','#2a1b4d'],hill:['#1a1a33','#0f0f22'],subj:'runner',v:700,night:1,
+ g:'Cahaya minim, penyanyi bergerak. Bekukan gerak dan tetap terang.',c:[['Rana 1/125 atau lebih cepat',function(i,k){return k>=7}],['ISO maksimal 1600',function(i,k,j){return j<=4}]],
+ lesson:'Saat gelap, ISO tinggi dan bukaan lebar jadi penolong. Ada harganya: noise naik dan ruang tajam menipis.'},
+{n:'Kucing bermain',ev:8,sky:['#e8d9bd','#f7efe0'],hill:['#b98b5e','#8f6a45'],subj:'runner',v:800,
+ g:'Ruangan agak redup. Bekukan lompatan kucing.',c:[['Rana 1/250 atau lebih cepat',function(i,k){return k>=8}],['ISO maksimal 3200',function(i,k,j){return j<=5}]],
+ lesson:'Ruangan redup butuh bukaan lebar dan ISO lebih tinggi agar rana tetap cepat.'},
+{n:'Bunga makro',ev:12,sky:['#bfe3a8','#f1f7d4'],hill:['#7cae5a','#4f8a42'],subj:'flower',v:0,
+ g:'Kelopak tajam, latar belakang lembut berkabut.',c:[['Bukaan f/2.8 atau lebih lebar',function(i){return i<=3}],['ISO maksimal 200',function(i,k,j){return j<=1}]],
+ lesson:'Bukaan lebar mengaburkan latar. Cahaya yang berlebih dibuang dengan rana sangat cepat dan ISO terendah.'},
+{n:'Senja di pantai',ev:11,sky:['#f2a65a','#fbe3b0'],hill:['#c98a5a','#8a5a45'],subj:'tree',v:0,
+ g:'Tanpa tripod, semua bagian foto harus tajam.',c:[['Bukaan f/8 atau lebih sempit',function(i){return i>=6}],['Rana 1/30 atau lebih cepat',function(i,k){return k>=5}],['ISO maksimal 400',function(i,k,j){return j<=2}]],
+ lesson:'Tanpa tripod, rana lambat membuat foto goyang. Jaga rana aman, lalu seimbangkan dengan bukaan dan ISO.'},
+{n:'Festival lampion',ev:6,sky:['#0b1030','#2a1b4d'],hill:['#1a1a33','#0f0f22'],subj:'person',v:0,night:1,
+ g:'Lampu di belakang harus jadi bulatan lembut. Foto dipegang tangan.',c:[['Bukaan f/2.8 atau lebih lebar',function(i){return i<=3}],['Rana 1/30 atau lebih cepat',function(i,k){return k>=5}],['ISO maksimal 1600',function(i,k,j){return j<=4}]],
+ lesson:'Bukaan lebar mengubah lampu jauh menjadi bokeh dan memasukkan banyak cahaya di malam hari.'}];
+var lv=0,tries=0,stars=[],$=function(id){return document.getElementById(id)};
+var R={a:$('ra'),k:$('rk'),j:$('rj')};
+
+function person(x,run){var t=run?' transform="rotate(10 '+x+' 300)"':'';
+return '<g'+t+'><circle cx="'+x+'" cy="170" r="22" fill="#e8b48a"/><rect x="'+(x-26)+'" y="194" width="52" height="110" rx="18" fill="'+(run?'#e04a3a':'#c0453b')+'"/><rect x="'+(x-22)+'" y="300" width="18" height="76" rx="6" fill="#2b3a55"/><rect x="'+(x+6)+'" y="300" width="18" height="76" rx="6" fill="#2b3a55"/></g>'}
+function subject(l){
+ if(l.subj=='person')return person(330,0);
+ if(l.subj=='runner')return person(330,1);
+ if(l.subj=='flower')return '<rect x="316" y="190" width="10" height="200" fill="#3d7d36"/><g fill="#f26b8a"><circle cx="321" cy="150" r="24"/><circle cx="296" cy="175" r="24"/><circle cx="346" cy="175" r="24"/><circle cx="305" cy="130" r="24"/><circle cx="337" cy="130" r="24"/></g><circle cx="321" cy="156" r="16" fill="#f7d046"/>';
+ if(l.subj=='tree')return '<rect x="450" y="200" width="30" height="190" fill="#6b4a2d"/><circle cx="465" cy="170" r="70" fill="#2f6f3a"/><circle cx="420" cy="205" r="45" fill="#3b8346"/><circle cx="510" cy="205" r="45" fill="#3b8346"/><g fill="#e8d34a"><circle cx="90" cy="360" r="7"/><circle cx="140" cy="372" r="7"/><circle cx="200" cy="358" r="7"/><circle cx="560" cy="365" r="7"/></g>';
+ var s='<rect x="230" y="300" width="180" height="100" fill="#3a3f44"/><rect x="280" y="40" width="80" height="270" fill="#d5ebf5"/>';
+ for(var q=0;q<9;q++)s+='<rect x="'+(284+q*9)+'" y="40" width="3" height="270" fill="'+(q%2?'#fff':'#9fcfe4')+'"/>';
+ return s}
+function scene(l){
+ var b='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+l.sky[0]+'"/><stop offset="1" stop-color="'+l.sky[1]+'"/></linearGradient>'
+ +'<filter id="fb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="gb" stdDeviation="0"/></filter>'
+ +'<filter id="fm" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur id="gm" stdDeviation="0 0"/></filter>'
+ +'<filter id="fn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></defs>'
+ +'<g filter="url(#fb)"><rect width="640" height="400" fill="url(#sk)"/>';
+ if(l.night){for(var q=0;q<16;q++)b+='<circle cx="'+((q*97+30)%620)+'" cy="'+(40+(q*53)%150)+'" r="'+(8+q%4*4)+'" fill="'+(q%3?'#ffd36b':'#ff6ba8')+'" opacity=".85"/>';b+='<path d="M0 300Q160 250 320 290T640 280V400H0Z" fill="'+l.hill[0]+'"/><rect y="340" width="640" height="60" fill="#241a3a"/>'}
+ else{b+='<circle cx="540" cy="70" r="34" fill="#fff6c8"/><path d="M0 250Q120 150 260 230T520 210T640 240V400H0Z" fill="'+l.hill[0]+'"/><path d="M0 310Q200 240 360 300T640 290V400H0Z" fill="'+l.hill[1]+'"/>';
+ for(var q=0;q<9;q++)b+='<circle cx="'+(40+q*72)+'" cy="'+(230+(q%3)*12)+'" r="20" fill="'+l.hill[1]+'"/>'}
+ b+='</g><g id="sub" filter="url(#fm)">'+subject(l)+'</g><rect id="nz" width="640" height="400" filter="url(#fn)" opacity="0" style="mix-blend-mode:overlay"/>';
+ return '<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pratinjau foto">'+b+'</svg>'}
+
+function vals(){var a=+R.a.value,k=+R.k.value,j=+R.j.value;return{a:a,k:k,j:j,i:a+1,s:L[lv].ev-(a+1+k-j)}}
+function upd(){
+ var v=L[lv],x=vals(),s=x.s;
+ $('va').textContent='f/'+AP[x.a];$('vk').textContent=TV[x.k];$('vj').textContent='ISO '+ISO[x.j];
+ $('la').textContent='f/'+AP[x.a];$('lk').textContent=TV[x.k];$('lj').textContent=ISO[x.j];
+ $('sa').textContent=x.i<=3?'Latar belakang sangat blur':x.i<=5?'Latar sedikit blur':'Depan sampai belakang tajam';
+ $('sk').textContent=x.k<=3?'Gerakan jadi blur kuat':x.k<=6?'Gerakan sedikit blur':'Gerakan membeku';
+ $('sj').textContent=x.j<=1?'Gambar bersih':x.j<=3?'Noise tipis':'Gambar berpasir';
+ var gb=Math.max(0,6-x.i)*1.5,mb=Math.min(14,v.v/Math.pow(2,x.k));
+ $('gb').setAttribute('stdDeviation',gb);
+ $('gm').setAttribute('stdDeviation',v.subj=='water'?'0 '+mb:mb+' 0');
+ $('nz').setAttribute('opacity',x.j*.07);
+ var br=s<0?Math.max(.08,Math.pow(2,s)):1+.18*s;
+ $('photo').style.filter='brightness('+br+') contrast('+(1-Math.max(0,s)*.05)+')';
+ $('ov').style.opacity=s>0?Math.min(.9,s*.28):0;
+ $('needle').style.left='calc('+((Math.max(-3,Math.min(3,-s))+3)/6*100)+'% - 2px)';
+ var h='<li class="'+(s==0?'y':'n')+'">'+(s==0?'✓ ':'○ ')+'Exposure pas (jarum di tengah)</li>';
+ v.c.forEach(function(c){var o=c[1](x.i,x.k,x.j);h+='<li class="'+(o?'y':'n')+'">'+(o?'✓ ':'○ ')+c[0]+'</li>'});
+ $('ck').innerHTML=h;
+}
+function prog(){var h='';L.forEach(function(l,i){h+='<span class="dot'+(i==lv?' now':'')+'">'+(i+1)+(stars[i]?' '+'★'.repeat(stars[i]):ws[i]?' ✗':'')+'</span>'});$('prog').innerHTML=h+'<span class="dot now">Skor '+tot()+'</span>'}
+function load(){
+ var l=L[lv];tries=0;$('photo').innerHTML=scene(l);
+ $('mt').textContent='Misi '+(lv+1)+' dari '+L.length+': '+l.n;$('mg').textContent=l.g+' Kamu punya '+MAXT+' percobaan. Jika masih gagal, poin dikurangi 20 dan kamu lanjut ke misi berikutnya.';$('res').innerHTML='';
+ R.a.value=3;R.k.value=6;R.j.value=0;$('shoot').style.display='';prog();upd()}
+function shoot(){
+ var l=L[lv],x=vals(),s=x.s,m='',ok=true;tries++;
+ if(s!=0){ok=false;var n=Math.abs(s);m+='<div class="msg no">Foto terlalu '+(s<0?'gelap':'terang')+' '+n+' langkah. '+(s<0?'Tambah cahaya: bukaan lebih lebar, rana lebih lambat, atau ISO lebih tinggi.':'Kurangi cahaya: bukaan lebih sempit, rana lebih cepat, atau ISO lebih rendah.')+'</div>'}
+ l.c.forEach(function(c){if(!c[1](x.i,x.k,x.j)){ok=false;m+='<div class="msg no">Belum memenuhi: '+c[0]+'.</div>'}});
+ if(!ok&&tries<MAXT){$('res').innerHTML=m+'<p>Percobaan ke-'+tries+' dari '+MAXT+'. Coba lagi.</p>';return}
+ var bad=ok?0:1,st=bad?0:4-tries;ws[lv]=bad;stars[lv]=st;pts[lv]=bad?-20:st*40;tr[lv]=tries;prog();
+ var last=lv==L.length-1,h=bad?m+'<div class="msg no"><b>Misi ini dihitung gagal: poin dikurangi 20.</b><br>Contoh pengaturan yang benar: '+sol(l)+'.<br>'+l.lesson+'</div>':'<div class="msg ok"><b>Foto berhasil! '+'★'.repeat(st)+' (+'+st*40+' poin)</b><br>'+l.lesson+'</div>';
+ if(last)h+='<div class="msg ok"><b>Semua misi selesai!</b> Sekarang kuis penutup.</div><button id="nx">Mulai kuis</button>';
+ else h+='<button id="nx">Misi berikutnya</button>';
+ $('res').innerHTML=h;$('shoot').style.display='none';
+ $('nx').onclick=function(){if(last)quiz();else{lv++;load()}}}
+['a','k','j'].forEach(function(q){R[q].addEventListener('input',upd)});
+$('shoot').onclick=shoot;
+var pts=[],tr=[],ws=[],qa=[],MAXT=3,qi=0,qs=0,player='',comp=0,Q=[
+{q:'Bukaan f/2 dibanding f/8 membuat latar belakang menjadi…',o:['Lebih tajam','Lebih blur','Selalu lebih gelap','Tidak berubah'],a:1,e:'Bukaan lebar (angka f kecil) membuat ruang tajam lebih tipis, jadi latar kabur.'},
+{q:'Untuk membekukan pelari yang sedang sprint, pilih rana…',o:['1/30','1/60','1/500','1 detik'],a:2,e:'Rana cepat menghentikan gerak. Kekurangan cahaya diganti bukaan lebar atau ISO lebih tinggi.'},
+{q:'Apa efek utama menaikkan ISO tinggi?',o:['Noise bertambah','Latar lebih blur','Gerakan membeku','Bukaan melebar'],a:0,e:'ISO menguatkan sinyal sensor, termasuk noisenya, sehingga gambar berpasir.'},
+{q:'Foto kurang terang 1 langkah pada rana 1/125. Tanpa mengubah yang lain, rana jadi…',o:['1/250','1/500','1/30','1/60'],a:3,e:'Rana yang dua kali lebih lambat memasukkan cahaya dua kali lebih banyak.'},
+{q:'ISO dinaikkan dari 200 ke 400. Agar exposure tetap sama, bukaan f/4 diubah menjadi…',o:['f/2.8','f/8','f/5.6','tetap f/4'],a:2,e:'ISO naik 1 langkah menambah cahaya, jadi bukaan disempitkan 1 langkah, dari f/4 ke f/5.6.'},
+{q:'Agar air terjun tampak halus seperti sutra, kamu butuh…',o:['Rana cepat','ISO 6400','Bukaan f/1.4','Rana lambat'],a:3,e:'Rana lambat merekam gerak air sebagai garis halus. Pakai bukaan sempit dan ISO rendah agar tidak terlalu terang.'}];
+var QD=Q.slice();function sol(l){for(var j=0;j<7;j++)for(var a=0;a<9;a++)for(var k=0;k<11;k++)if(l.ev-(a+1+k-j)==0&&l.c.every(function(c){return c[1](a+1,k,j)}))return 'f/'+AP[a]+', rana '+TV[k]+', ISO '+ISO[j];return '-'}function mt(){return pts.reduce(function(a,b){return a+(b||0)},0)}
+function tot(){return Math.max(0,mt()+qs*25)}
+function show(id){['start','game','quiz','end','tp'].forEach(function(x){$(x).hidden=x!=id});$('prog').hidden=id=='start'||id=='end'||id=='tp'}
+function go(c){player=$('nm').value.trim();if(c&&!player){$('er').textContent='Isi nama dulu untuk ikut kompetisi.';return}comp=c;pts=[];tr=[];ws=[];qa=[];stars=[];qs=0;lv=0;show('game');load()}
+$('b2').onclick=function(){go(1)};$('b3').onclick=function(){board($('lb0'),null)};
+function quiz(){qi=0;qs=0;show('quiz');rq()}
+function rq(){var q=Q[qi],h='<h2>Kuis penutup: soal '+(qi+1)+' dari '+Q.length+'</h2><p><b>'+E(q.q)+'</b></p>';q.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+E(o)+'</button>'});$('quiz').innerHTML=h+'<div id="qf"></div>'}
+$('quiz').onclick=function(e){var b=e.target.closest('.opt');if(!b||b.disabled)return;var q=Q[qi],ok=+b.dataset.i==q.a;qa[qi]=ok?1:0;if(ok)qs++;
+[].forEach.call($('quiz').querySelectorAll('.opt'),function(x){x.disabled=true;if(+x.dataset.i==q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');prog();
+$('qf').innerHTML='<div class="msg '+(ok?'ok':'no')+'"><b>'+(ok?'Benar! +25 poin':'Belum tepat.')+'</b><br>'+E(q.e||'')+'</div><button id="qn">'+(qi==Q.length-1?'Lihat skor akhir':'Soal berikutnya')+'</button>';
+$('qn').onclick=function(){if(qi==Q.length-1)finish();else{qi++;rq()}}};
+function rank(t){var r=t/mx();return r>=.8?'Master Fotografer':r>=.6?'Fotografer Mahir':r>=.37?'Fotografer Muda':'Pemula Berbakat'}
+function finish(){show('end');var m=mt(),t=tot(),s=stars.reduce(function(a,b){return a+b},0);
+$('end').innerHTML='<h2>Skor akhir: '+t+' dari '+mx()+'</h2><p><b>'+rank(t)+'</b> <span id="pn"></span></p><ul class="ck"><li>Misi jepret: '+m+' poin ('+s+' dari 30 bintang, '+ws.filter(Boolean).length+' misi salah)</li><li>Kuis: '+qs*25+' poin ('+qs+' dari '+Q.length+' benar)</li></ul><h3>Kode hasil untuk guru</h3><p class="tip">Salin kode ini dan kirim ke gurumu bila diminta.</p><textarea id="cd" readonly rows="3"></textarea><div class="row"><button id="cp" class="alt">Salin kode</button></div><div id="lb1"></div><button id="again">Kembali ke awal</button>';
+$('pn').textContent=player?'untuk '+player:'';var Z={n:player||'Tanpa nama',s:t,m:m,q:qs*25,b:s,tr:tr.slice(),ws:ws.slice(),qa:qa.slice()};$('cd').value=enc(Z);$('cp').onclick=function(){$('cd').select();try{navigator.clipboard.writeText($('cd').value)}catch(e){}$('cp').textContent='Tersalin'};$('again').onclick=function(){show('start')};if(comp)board($('lb1'),Z)}
+function lbShow(el,a,lab){el.innerHTML='<h3>Papan skor kelas</h3><p class="tip">'+lab+'</p><ol></ol>';var ol=el.lastChild;a.sort(function(x,y){return y.s-x.s}).slice(0,15).forEach(function(r){var li=document.createElement('li');li.textContent=r.n+': '+r.s+' poin';ol.appendChild(li)})}
+async function board(el,t){var a=[];
+try{var k='ts-lb';a=JSON.parse(localStorage.getItem(k)||'[]');if(t!=null){a.push(t);a=a.sort(function(x,y){return y.s-x.s}).slice(0,30);localStorage.setItem(k,JSON.stringify(a))}}catch(e){}
+lbShow(el,a,'Papan skor di perangkat ini');
+try{var db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;
+if(t!=null){try{var r=db.doc('skor/'+await u.id()),o=await r.get();if(!o.exists||o.data().s<t.s)await r.set(t)}catch(e){return}}
+db.collection('skor').onSnapshot(function(q){lbShow(el,q.docs.map(function(d){return d.data()}),'Papan skor bersama, diperbarui langsung')},function(){})}catch(e){}}
+function mx(){return L.length*120+Q.length*25}
+function setQ(){$('mx').textContent=mx();$('nq').textContent=Q.length}
+function fmtQ(){return Q.map(function(q){return 'Soal: '+q.q+'\n'+q.o.map(function(o,i){return 'ABCDE'[i]+'. '+o}).join('\n')+'\nJawaban: '+'ABCDE'[q.a]+'\nPenjelasan: '+(q.e||'')}).join('\n\n')}
+function parseQ(t){var a=[],c=null;t.split('\n').forEach(function(l){l=l.trim();if(!l)return;
+if(l.indexOf('Soal:')==0){c={q:l.slice(5).trim(),o:[],a:-1,e:''};a.push(c)}
+else if(c&&l.length>1&&l[1]=='.'&&'ABCDE'.indexOf(l[0])>=0)c.o.push(l.slice(2).trim());
+else if(c&&l.indexOf('Jawaban:')==0)c.a='ABCDE'.indexOf(l.slice(8).trim().toUpperCase()[0]);
+else if(c&&l.indexOf('Penjelasan:')==0)c.e=l.slice(11).trim()});
+if(!a.length)return 'Belum ada soal. Mulai tiap soal dengan "Soal:".';
+for(var i=0;i<a.length;i++)if(!a[i].q||a[i].o.length<2||a[i].a<0||a[i].a>=a[i].o.length)return 'Soal '+(i+1)+' belum lengkap: perlu teks soal, minimal dua pilihan, dan huruf jawaban yang sesuai.';
+return a}
+async function saveQ(r){Q=r;setQ();try{var db=await claude.use('db');await db.doc('config/kuis').set({j:JSON.stringify(r)});$('qm').textContent='Tersimpan. '+r.length+' soal aktif untuk siswa.'}catch(e){$('qm').textContent='Soal aktif di perangkat ini, tetapi gagal disimpan untuk siswa.'}}
+var dbR=[],imp=[];
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function dec(s){try{var o=JSON.parse(decodeURIComponent(escape(atob(s.trim()))));return o&&typeof o.n=='string'&&typeof o.s=='number'?o:null}catch(e){return null}}
+function cl(o){return{n:String(o.n||'').slice(0,24),s:+o.s||0,m:+o.m||0,q:+o.q||0,b:+o.b||0,tr:Array.isArray(o.tr)?o.tr.slice(0,10).map(Number):[],ws:Array.isArray(o.ws)?o.ws.slice(0,10).map(Number):[],qa:Array.isArray(o.qa)?o.qa.slice(0,30).map(Number):[]}}
+function E(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function rows(){var m={};dbR.concat(imp).map(cl).forEach(function(r){m[r.n+'|'+r.s+'|'+r.b]=r});return Object.keys(m).map(function(k){return m[k]}).sort(function(x,y){return y.s-x.s})}
+function csv(){var q=function(s){s=String(s);if(s&&'=+-@'.indexOf(s[0])>=0)s='\''+s;return '"'+s.split('"').join('""')+'"'};
+var h=['nama','skor','poin_misi','poin_kuis','bintang'].concat(L.map(function(l,i){return 'percobaan_M'+(i+1)}),L.map(function(l,i){return 'salah_M'+(i+1)}),Q.map(function(x,i){return 'kuis_S'+(i+1)}));
+return [h.join(',')].concat(rows().map(function(x){return [q(x.n),x.s,x.m,x.q,x.b].concat(L.map(function(l,i){return x.tr[i]==null?'':x.tr[i]}),L.map(function(l,i){return x.ws[i]==null?'':x.ws[i]}),Q.map(function(z,i){return x.qa[i]==null?'':x.qa[i]})).join(',')})).join('\r\n')}
+function panel(msg){show('tp');var r=rows(),N=r.length,
+ma=L.map(function(l,i){var v=r.filter(function(x){return x.tr[i]});return v.length?(v.reduce(function(a,x){return a+x.tr[i]},0)/v.length).toFixed(1):'-'}),
+qp=Q.map(function(q,i){var v=r.filter(function(x){return x.qa[i]===0||x.qa[i]===1});return v.length?Math.round(100*v.reduce(function(a,x){return a+x.qa[i]},0)/v.length)+'%':'-'}),
+avg=N?Math.round(r.reduce(function(a,x){return a+x.s},0)/N):0;
+var h='<h2>Panel guru</h2><p class="tip">Berisi hasil siswa yang login ke kompetisi.</p><p><b>'+N+' siswa, rata-rata skor '+avg+'.</b></p><p>Rata-rata percobaan per misi: '+ma.map(function(v,i){return 'M'+(i+1)+' '+v}).join(', ')+'.</p><p>Jumlah siswa salah per misi: '+L.map(function(l,i){return 'M'+(i+1)+' '+r.filter(function(x){return x.ws[i]}).length}).join(', ')+'.</p><p>Jawaban kuis benar per soal: '+qp.map(function(v,i){return 'S'+(i+1)+' '+v}).join(', ')+'.</p>';
+h+='<div style="overflow-x:auto"><table><tr><th>Nama<th>Skor<th>Misi<th>Kuis<th>Bintang'+L.map(function(l,i){return '<th>M'+(i+1)}).join('')+'</tr>'+r.map(function(x){return '<tr><td>'+E(x.n)+'<td>'+x.s+'<td>'+x.m+'<td>'+x.q+'<td>'+x.b+x.tr.map(function(v,i){return '<td>'+v+(x.ws[i]?' ✗':'')}).join('')+'</tr>'}).join('')+'</table></div>';
+h+='<h3>Edit soal kuis</h3><p class="tip">Tiap soal satu blok: baris Soal, pilihan A sampai E (minimal dua), Jawaban (huruf), dan Penjelasan. Pisahkan soal dengan baris kosong. Skor maksimal menyesuaikan jumlah soal.</p><textarea id="qe" rows="14"></textarea><div class="row"><button id="qs2">Simpan soal</button></div><p id="qm" class="tip"></p>';
+h+='<div class="row"><button id="pd" class="alt">Unduh CSV</button><button id="pr" class="alt">Kosongkan papan skor</button><button id="pb" class="alt">Kembali</button></div><p id="pm" class="tip"></p>';
+$('tp').innerHTML=h;$('pm').textContent=msg||'';
+$('qe').value=fmtQ();$('qs2').onclick=function(){var r=parseQ($('qe').value);if(typeof r=='string')$('qm').textContent=r;else saveQ(r)};
+$('pb').onclick=function(){show('start')};
+$('pr').onclick=async function(){var b=$('pr');if(!b.dataset.s){b.dataset.s=1;b.textContent='Yakin? Hasil siswa di panel ikut terhapus. Tekan lagi.';setTimeout(function(){if($('pr')===b){delete b.dataset.s;b.textContent='Kosongkan papan skor'}},6000);return}
+var n=0;try{var db=await claude.use('db'),q=await db.collection('skor').get();for(var i=0;i<q.docs.length;i++){await db.doc('skor/'+q.docs[i].id).delete();n++}}catch(e){panel('Gagal mengosongkan sebagian atau seluruh papan skor.');return}
+try{localStorage.removeItem('ts-lb')}catch(e){}dbR=[];panel('Papan skor dikosongkan ('+n+' hasil dihapus).')};
+$('pd').onclick=async function(){try{var d=await claude.use('downloads');if(!d){$('pm').textContent='Unduhan tidak tersedia di tampilan ini.';return}await d.save({filename:'hasil-segitiga-exposure.csv',data:'\ufeff'+csv()})}catch(e){$('pm').textContent='Unduhan dibatalkan atau gagal.'}}}
+(async function(){try{var u=await claude.use('user');if(!u||!(await u.canEdit()))return;$('b4').hidden=false;$('b4').onclick=function(){panel()};var db=await claude.use('db');if(db)db.collection('skor').onSnapshot(function(q){dbR=q.docs.map(function(d){return d.data()});if(!$('tp').hidden&&$('qe').value==fmtQ())panel()},function(){})}catch(e){}})();
+(async function(){try{var db=await claude.use('db');if(!db)return;db.doc('config/kuis').onSnapshot(function(s){if(!s.exists||!$('quiz').hidden)return;try{var a=JSON.parse(s.data().j);if(Array.isArray(a)&&a.length&&a.every(function(x){return x&&typeof x.q=='string'&&Array.isArray(x.o)&&x.o.length>1&&x.a>=0&&x.a<x.o.length})){Q=a;setQ()}}catch(e){}},function(){})}catch(e){}})();
+setQ();show('start');
+</script>
+</body>
+</html>
